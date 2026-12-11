@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебе ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            padding: 20px;
+            position: relative;
+        }
+
+        .bg-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            color: rgba(255, 255, 255, 0.45);
+            animation: floatUp linear forwards;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 40px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+            text-align: center;
+            max-width: 780px;
+            width: 100%;
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background: #ffe3ec;
+            color: #d6336c;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 24px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 32px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+        }
+
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yesBtn:hover {
+            background: #e01e4a;
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background: #e9ecef;
+            color: #495057;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 20;
+        }
+
+        .animation-stage {
+            display: none;
+            padding: 25px 10px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .pulse-ring-wrap {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 4px solid #ff4d6d;
+            animation: ringExpand 1.3s ease-out infinite;
+        }
+
+        .pulse-ring:nth-child(2) {
+            animation-delay: 0.45s;
+        }
+
+        @keyframes ringExpand {
+            0% {
+                transform: scale(0.65);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(1.45);
+                opacity: 0;
+            }
+        }
+
+        .big-love-heart {
+            font-size: 68px;
+            animation: spinBeat 1.2s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes spinBeat {
+            0%, 100% { transform: scale(1) rotate(-4deg); }
+            50% { transform: scale(1.22) rotate(4deg); }
+        }
+
+        .anim-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #d6336c;
+            margin-bottom: 10px;
+        }
+
+        .anim-sub {
+            font-size: 16px;
+            color: #7a2845;
+            margin-bottom: 22px;
+        }
+
+        .progress-track {
+            width: 100%;
+            max-width: 340px;
+            height: 10px;
+            background: #ffe3ec;
+            border-radius: 999px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff4d6d, #ff8fa3);
+            border-radius: 999px;
+            transition: width 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .final-section {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .final-message {
+            color: #d6336c;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .collage {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-auto-rows: 130px;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .collage-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(214, 51, 108, 0.22);
+            background: #ffe3ec;
+            border: 3px solid #ffffff;
+            opacity: 0;
+            transform: scale(0.85) translateY(14px);
+            animation: photoPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        @keyframes photoPop {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .collage-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 26px rgba(214, 51, 108, 0.35);
+            z-index: 2;
+        }
+
+        .collage-item:nth-child(1) {
+            grid-column: span 3;
+            grid-row: span 2;
+        }
+
+        .collage-item:nth-child(2) {
+            grid-column: span 3;
+            grid-row: span 1;
+        }
+
+        .collage-item:nth-child(3) {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .collage-item:nth-child(4) {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .collage-item:nth-child(5) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .collage-item:nth-child(6) {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .collage-item:nth-child(7) {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .collage-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (max-width: 640px) {
+            .collage {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 120px;
+            }
+
+            .collage-item:nth-child(n) {
+                grid-column: auto;
+                grid-row: auto;
+            }
+
+            .collage-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+
+            .collage-item:nth-child(5) {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <div class="card" id="card">
+        <div id="quizBlock">
+            <div class="step-badge" id="stepBadge">Питання 1 з 6</div>
+            <div class="heart-icon" id="heartIcon">❤️</div>
+            <h1 id="questionText">Чи почали ми зустрічатися 9 жовтня?</h1>
+            <div class="buttons" id="btnContainer">
+                <button id="yesBtn">Так</button>
+                <button id="noBtn">Ні</button>
+            </div>
+        </div>
+
+        <div class="animation-stage" id="animationStage">
+            <div class="pulse-ring-wrap">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="big-love-heart">💖</div>
+            </div>
+            <div class="anim-title">Усі відповіді вірні! ✨</div>
+            <div class="anim-sub">Готую особливий сюрприз і наші спогади...</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="final-section" id="finalSection">
+            <div class="final-message">
+                Я тебе сильно люблю! ❤️🥰
+            </div>
+            <div class="collage" id="collage"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { text: "Чи почали ми зустрічатися 9 жовтня?", icon: "📅" },
+             { text: "Чи завжди я тобі докучаю?", icon: "🌍" },
+            { text: "Чи ти любиш мене?", icon: "❤️" },
+            { text: "Чи вважаєш, що тобі бракує моїх поцілунків?", icon: "✨" },
+            { text: "Чи хочеш ти разом дивитися фільми під одіялом і їсти смаколики?", icon: "🍿" },
+            { text: "Чи хочеш ти бути зі мною?", icon: "🥰" }
+        ];
+
+        const photos = [
+            "photos/1.jpg",
+            "photos/2.jpg",
+            "photos/3.jpg",
+            "photos/4.jpg",
+            "photos/5.jpg",
+            "photos/6.jpg",
+            "photos/7.jpg"
+        ];
+
+        let currentStep = 0;
+        let escapeCount = 0;
+        const maxEscapes = 6;
+
+        const quizBlock = document.getElementById('quizBlock');
+        const stepBadge = document.getElementById('stepBadge');
+        const heartIcon = document.getElementById('heartIcon');
+        const questionText = document.getElementById('questionText');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const animationStage = document.getElementById('animationStage');
+        const progressFill = document.getElementById('progressFill');
+        const finalSection = document.getElementById('finalSection');
+        const collage = document.getElementById('collage');
+        const bgHearts = document.getElementById('bgHearts');
+
+        const heartSymbols = ["❤️", "💕", "💖", "💗", "✨"];
+
+        function spawnFloatingHeart(burst = false) {
+            const el = document.createElement('div');
+            el.className = 'floating-heart';
+            el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (burst ? 22 + Math.random() * 22 : 16 + Math.random() * 16) + 'px';
+            const duration = burst ? 2.2 + Math.random() * 1.4 : 4.5 + Math.random() * 3.5;
+            el.style.animationDuration = duration + 's';
+            bgHearts.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(() => spawnFloatingHeart(false), 550);
+
+        function triggerCelebrationBurst() {
+            for (let i = 0; i < 28; i++) {
+                setTimeout(() => spawnFloatingHeart(true), i * 65);
+            }
+        }
+
+        function updateQuestionUI() {
+            const q = questions[currentStep];
+            stepBadge.textContent = `Питання ${currentStep + 1} з ${questions.length}`;
+            heartIcon.textContent = q.icon;
+            questionText.textContent = q.text;
+        }
+
+        function renderCollage() {
+            collage.innerHTML = '';
+            photos.forEach((src, index) => {
+                const item = document.createElement('div');
+                item.className = 'collage-item';
+                item.style.animationDelay = (index * 0.12) + 's';
+
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = `Фото ${index + 1}`;
+                img.loading = 'lazy';
+
+                item.appendChild(img);
+                collage.appendChild(item);
+            });
+        }
+
+        function resetNoButton() {
+            escapeCount = 0;
+            noBtn.style.position = 'static';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+            noBtn.textContent = 'Ні';
+        }
+
+        function moveNoButton() {
+            if (escapeCount < maxEscapes) {
+                escapeCount++;
+                noBtn.style.position = 'fixed';
+
+                const padding = 20;
+                const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+                const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+                const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+                const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+            }
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            if (escapeCount < maxEscapes) {
+                e.preventDefault();
+                moveNoButton();
+            }
+        });
+
+        noBtn.addEventListener('click', () => {
+            if (escapeCount >= maxEscapes) {
+                window.close();
+                setTimeout(() => {
+                    window.location.href = 'about:blank';
+                }, 100);
+            } else {
+                moveNoButton();
+            }
+        });
+
+        function startTransitionAnimation() {
+            quizBlock.style.display = 'none';
+            noBtn.style.display = 'none';
+            animationStage.style.display = 'block';
+            triggerCelebrationBurst();
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    progressFill.style.width = '100%';
+                });
+            });
+
+            setTimeout(() => {
+                animationStage.style.display = 'none';
+                renderCollage();
+                finalSection.style.display = 'block';
+                document.body.style.overflow = 'auto';
+                triggerCelebrationBurst();
+            }, 2700);
+        }
+
+        yesBtn.addEventListener('click', () => {
+            currentStep++;
+            if (currentStep < questions.length) {
+                updateQuestionUI();
+                resetNoButton();
+            } else {
+                startTransitionAnimation();
+            }
+        });
+
+        updateQuestionUI();
+    </script>
+</body>
+</html>
