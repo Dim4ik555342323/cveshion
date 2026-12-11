@@ -1,0 +1,339 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    padding: 20px;
+    position: relative;
+}
+
+.bg-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+    color: rgba(255, 255, 255, 0.45);
+    animation: floatUp linear forwards;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.85;
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 40px 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+    text-align: center;
+    max-width: 780px;
+    width: 100%;
+    z-index: 10;
+    transition: transform 0.3s ease;
+}
+
+.step-badge {
+    display: inline-block;
+    background: #ffe3ec;
+    color: #d6336c;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 0.4px;
+}
+
+.heart-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+h1 {
+    color: #d6336c;
+    font-size: 24px;
+    margin-bottom: 30px;
+    line-height: 1.4;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    min-height: 50px;
+}
+
+button {
+    padding: 12px 32px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+}
+
+#yesBtn:hover {
+    background: #e01e4a;
+    transform: scale(1.05);
+}
+
+#noBtn {
+    background: #e9ecef;
+    color: #495057;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    z-index: 20;
+}
+
+.animation-stage {
+    display: none;
+    padding: 25px 10px;
+    animation: fadeIn 0.5s ease;
+}
+
+.pulse-ring-wrap {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pulse-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 4px solid #ff4d6d;
+    animation: ringExpand 1.3s ease-out infinite;
+}
+
+.pulse-ring:nth-child(2) {
+    animation-delay: 0.45s;
+}
+
+@keyframes ringExpand {
+    0% {
+        transform: scale(0.65);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.45);
+        opacity: 0;
+    }
+}
+
+.big-love-heart {
+    font-size: 68px;
+    animation: spinBeat 1.2s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes spinBeat {
+    0%, 100% { transform: scale(1) rotate(-4deg); }
+    50% { transform: scale(1.22) rotate(4deg); }
+}
+
+.anim-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #d6336c;
+    margin-bottom: 10px;
+}
+
+.anim-sub {
+    font-size: 16px;
+    color: #7a2845;
+    margin-bottom: 22px;
+}
+
+.progress-track {
+    width: 100%;
+    max-width: 340px;
+    height: 10px;
+    background: #ffe3ec;
+    border-radius: 999px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff4d6d, #ff8fa3);
+    border-radius: 999px;
+    transition: width 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.final-section {
+    display: none;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.final-message {
+    color: #d6336c;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.collage {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 130px;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.collage-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(214, 51, 108, 0.22);
+    background: #ffe3ec;
+    border: 3px solid #ffffff;
+    opacity: 0;
+    transform: scale(0.85) translateY(14px);
+    animation: photoPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@keyframes photoPop {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.collage-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 26px rgba(214, 51, 108, 0.35);
+    z-index: 2;
+}
+
+.collage-item:nth-child(1) {
+    grid-column: span 3;
+    grid-row: span 2;
+}
+
+.collage-item:nth-child(2) {
+    grid-column: span 3;
+    grid-row: span 1;
+}
+
+.collage-item:nth-child(3) {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+.collage-item:nth-child(4) {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+.collage-item:nth-child(5) {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.collage-item:nth-child(6) {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+.collage-item:nth-child(7) {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+.collage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.img-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    font-size: 12px;
+    color: #a61e4d;
+    background: #ffd6e4;
+}
+
+@media (max-width: 640px) {
+    .collage {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 120px;
+    }
+
+    .collage-item:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .collage-item:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .collage-item:nth-child(5) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+}
